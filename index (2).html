@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Берёзка — пряничные домики к Новому году</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap&subset=cyrillic">
+<style>
+:root{color-scheme:light;--bg:#fbf7ee;--alt:#f4ecdc;--ink:#3a3128;--soft:#7d7164;--brown:#8d6a45;--line:#e3d7c0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "PT Sans",Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;font-weight:700;margin:0}
+a{color:var(--brown)}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+.logo{font:700 24px "PT Serif",serif;color:var(--ink);text-decoration:none}
+.top nav a{margin-left:20px;text-decoration:none;color:var(--soft);font-size:16px}
+.top nav a:hover{color:var(--brown)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding-top:44px;padding-bottom:50px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.2;margin-bottom:16px}
+.hero p{margin:0 0 14px;color:var(--soft)}
+.btn{display:inline-block;background:var(--brown);color:#fff;text-decoration:none;border:0;padding:12px 24px;font:700 17px "PT Sans",sans-serif;cursor:pointer;border-radius:3px}
+.btn:hover{background:#7a5a39}
+.ph{background:var(--alt);border:1px solid var(--line);display:grid;place-items:center;color:var(--soft);font-size:15px;text-align:center}
+.hero .ph{aspect-ratio:4/3}
+.band{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section .wrap{padding-top:44px;padding-bottom:50px}
+h2{font-size:28px;margin-bottom:6px}
+.sub{margin:0 0 26px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 26px}
+.item .ph{aspect-ratio:4/3;background:var(--bg)}
+.item h3{font-size:20px;margin:12px 0 2px}
+.item p{margin:0 0 8px;color:var(--soft);font-size:16px;line-height:1.45}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.price{font:700 20px "PT Serif",serif}
+.qty{display:flex;align-items:center;gap:2px}
+.qty button{width:34px;height:34px;border:1px solid var(--brown);background:#fff;color:var(--brown);font:700 20px "PT Sans",sans-serif;cursor:pointer;border-radius:3px;line-height:1}
+.qty button:hover{background:var(--brown);color:#fff}
+.qty span{min-width:32px;text-align:center;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);padding:22px}
+.box p{margin:0 0 6px}
+.tot{font:700 22px "PT Serif",serif;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+label{display:block;margin:14px 0 4px;font-weight:700;font-size:16px}
+label:first-child{margin-top:0}
+input,textarea{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;padding:10px 12px;border-radius:3px}
+textarea{min-height:76px;resize:vertical}
+.hint{font-size:15px;color:var(--soft);margin:10px 0 0}
+footer{padding:30px 0 40px;color:var(--soft);font-size:15px;text-align:center}
+@media(max-width:680px){.hero .wrap,.order{grid-template-columns:1fr}.grid{gap:28px 14px}.top nav a{margin-left:14px}.item h3{font-size:18px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+ <a class="logo" href="#">Берёзка</a>
+ <nav><a href="#menu">Выпечка</a><a href="#order">Заказать</a></nav>
+</div></div>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <h1>Пряничные домики к Новому году</h1>
+  <p>Печём вручную, на мёде и с имбирём. Каждый год к празднику делаем домики для друзей и знакомых, а теперь можно заказать и из другого города.</p>
+  <p>Выберите, что понравилось, и отправьте заказ. Мы напишем вам в Telegram и договоримся про доставку.</p>
+  <a class="btn" href="#menu">Смотреть выпечку</a>
+ </div>
+ <div class="ph">фото домика</div>
+</div></div>
+
+<section class="band" id="menu"><div class="wrap">
+ <h2>Выпечка</h2>
+ <p class="sub">Всё печём под заказ, поэтому лучше написать заранее.</p>
+ <div class="grid" id="list"></div>
+</div></section>
+
+<section id="order"><div class="wrap">
+ <h2>Заказ</h2>
+ <p class="sub">Оплата не на сайте. Отправите заказ, и мы свяжемся с вами.</p>
+ <div class="order">
+  <div class="box" id="sum"></div>
+  <div>
+   <label for="nm">Ваше имя</label><input id="nm" autocomplete="name">
+   <label for="ct">Город доставки</label><input id="ct" autocomplete="address-level2">
+   <label for="cm">Пожелания</label><textarea id="cm" placeholder="Например: нужно до 28 декабря"></textarea>
+   <p style="margin:18px 0 0"><button class="btn" id="send">Отправить заказ в Telegram</button></p>
+   <p class="hint" id="msg">Откроется Telegram с готовым сообщением, останется нажать «Отправить».</p>
+  </div>
+ </div>
+</div></section>
+
+<footer>Берёзка<br><span id="contact"></span></footer>
+
+<script>
+// Здесь меняются названия, цены и ник в Telegram
+const TG_USER = ""; // ник без @ (если указан, используется вместо номера)
+const TG_PHONE = "79034479303"; // номер в Telegram, без плюса
+const PRODUCTS = [
+ {id:1,name:"Домик «Классика»",desc:"Небольшой пряничный домик, расписан глазурью.",price:1800},
+ {id:2,name:"Домик с двориком",desc:"Большой дом, забор и две ёлочки.",price:3200},
+ {id:3,name:"Пряничные ёлочки",desc:"Шесть штук, раскрашены вручную.",price:650},
+ {id:4,name:"Имбирное печенье",desc:"Звёздочки, олени, варежки. В коробке около двадцати штук.",price:900}
+];
+const cart={};
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
+$("list").innerHTML=PRODUCTS.map(p=>`<div class="item"><div class="ph">фото</div><h3>${p.name}</h3><p>${p.desc}</p><div class="row"><span class="price">${fmt(p.price)}</span><div class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Убрать один">−</button><span id="q${p.id}">0</span><button data-d="1" data-id="${p.id}" aria-label="Добавить один">+</button></div></div></div>`).join("");
+function render(){
+ let sum=0,html="";
+ PRODUCTS.forEach(p=>{const n=cart[p.id]||0;$("q"+p.id).textContent=n;if(n){sum+=n*p.price;html+=`<p>${p.name} × ${n}</p>`}});
+ $("sum").innerHTML=(html||'<p style="color:var(--soft)">Пока ничего не выбрано. Нажмите «+» рядом с выпечкой.</p>')+`<div class="tot">Итого: ${fmt(sum)}</div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;
+ cart[b.dataset.id]=Math.max(0,(cart[b.dataset.id]||0)+Number(b.dataset.d));render()});
+$("send").onclick=()=>{
+ let t="Здравствуйте! Хочу заказать в «Берёзке»:\n",sum=0,any=false;
+ PRODUCTS.forEach(p=>{const n=cart[p.id]||0;if(n){any=true;sum+=n*p.price;t+=`• ${p.name} × ${n}\n`}});
+ if(!any){$("msg").textContent="Сначала выберите что-нибудь из выпечки.";return}
+ t+=`Итого: ${fmt(sum)}\nИмя: ${$("nm").value||"—"}\nГород: ${$("ct").value||"—"}`;
+ if($("cm").value)t+=`\nПожелания: ${$("cm").value}`;
+ const to=TG_USER||(TG_PHONE?"+"+TG_PHONE:"");
+ const u=to?`https://t.me/${to}?text=${encodeURIComponent(t)}`:`https://t.me/share/url?url=${encodeURIComponent("Берёзка")}&text=${encodeURIComponent(t)}`;
+ try{navigator.clipboard.writeText(t)}catch(e){}
+ window.open(u,"_blank");
+};
+if(TG_USER)$("contact").textContent="Telegram: @"+TG_USER;
+render();
+</script>
+</body>
+</html>
